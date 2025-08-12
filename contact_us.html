@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | BMW</title>
+    <link rel="stylesheet" href="style_contact_us.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="brand">
+                <img src="logo1.jpeg" alt="logo of bmw">
+                <h2>B.M.W</h2>
+            </div>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+            <label for="menu-toggle" class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </label>
+        
+            <ul class="nav-links">
+              <li><a href="home.html" target="_blank" target="_blank">Home</a></li>
+              <li><a href="products.html" target="_blank">Products</a></li>
+              <li><a href="contact_us.html">Contact</a></li>
+            </ul>
+          </nav>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+
+      </header>
+    <main>
+        <section class="contact-section">
+            <h1>Contact BMW</h1>
+            <div class="contact-container">
+                <form class="contact-form">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+    
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+    
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+    
+                    <button type="submit">Send Message</button>
+                </form>
+    
+                <div class="contact-info" >
+                    <h2 class text>Our Contact Details</h2>
+                    <p><strong>Address:</strong> BMW AG, Munich, Germany</p>
+                    <p><strong>Phone:</strong> +49 89 382-0</p>
+                    <p><strong>Email:</strong> contact@bmw.com</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 BMW AG. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const toggleButton = document.getElementById('theme-toggle');
+          const currentTheme = localStorage.getItem('theme');
+        
+          if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            toggleButton.textContent = '☀️';
+          }
+        
+          toggleButton.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+              localStorage.setItem('theme', 'dark');
+              toggleButton.textContent = '☀️';
+            } else {
+              localStorage.setItem('theme', 'light');
+              toggleButton.textContent = '🌙';
+            }
+          });
+        });
+        </script>
+        
+        
+
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | BMW</title>
+  <link rel="stylesheet" href="style_home.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+        <div class="brand">
+            <img src="logo1.jpeg" alt="logo of bmw">
+            <h2>BMW</h2>
+        </div>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+        <label for="menu-toggle" class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+    
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="#models" onclick="smoothScroll(event,'models')">Models</a></li>
+          <li><a href="products.html" target="_blank">Products</a></li>
+          <li><a href="contact_us.html" target="_blank">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+
+  </header>
+
+  <main>
+    <img src="logo.jpg" alt="image of BMW_G60_520i" class="bmwimg1">
+    <section>
+      <h2 style="padding-top: 20px; margin-left: 20px;">Welcome!</h2>
+      <p>
+        BMW(Bayerische Motoren Werke AG) is a renowned German automobile and motorcycle manufacturer founded in 1916. Known for its commitment to precision engineering, innovative technology, and sporty performance, BMW has become a global symbol of luxury and driving excellence. The company produces a wide range of vehicles, from high-performance sports cars and electric models to luxury sedans and SUVs. With popular models like the 3 Series, 5 Series, X5, and the all-electric i Series, BMW continues to lead the industry in both design and sustainability. Its iconic slogan, "The Ultimate Driving Machine,"reflects the brand’s focus on delivering an unmatched driving experience.    
+      </p>
+    </section>
+    <h1 style="padding: 20px; text-align: center;" id="models" >Models</h1>
+    <ul>
+        <li>
+            <h3>BMW 3 Series</h3>
+            <a href="products.html"><img src="bmw_3.jpeg" alt="bmw 3 image" class="bmwimg"></a>
+        </li>
+        <li>
+           <h3> BMW 5 Series</h3>
+           <a href="products.html"><img src="bmw_5.jpeg" alt="bmw 5 image" class="bmwimg"></a>
+        </li>
+        <li>
+            <h3>BMW X5 Series</h3>
+            <a href="products.html"><img src="bmw_X5.jpeg" alt="bmw x5 image" class="bmwimg"></a>
+        </li>
+        <li>
+            <h3>BMW i8 Series</h3>
+            <a href="products.html"><img src="BMW_I8.jpeg" alt="bmw i8 image" class="bmwimg"> </a>
+        </li>
+    </ul>
+  </main>
+  <footer>
+    <p>&copy; 2025 BMW AG. All rights reserved.</p>
+  </footer>
+  <script>
+    function smoothScroll(event, targetId) {
+      event.preventDefault();
+      document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+    }
+document.addEventListener("DOMContentLoaded", () => {
+  const toggleButton = document.getElementById('theme-toggle');
+  const currentTheme = localStorage.getItem('theme');
+
+  if (currentTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+    toggleButton.textContent = '☀️';
+  }
+
+  toggleButton.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    if (document.body.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+      toggleButton.textContent = '☀️';
+    } else {
+      localStorage.setItem('theme', 'light');
+      toggleButton.textContent = '🌙';
+    }
+  });
+});
+
+  </script>
+
+
+</body>
+</html>
+

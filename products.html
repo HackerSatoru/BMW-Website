@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style_products.css">
+    <title>Products | BMW</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="brand">
+                <img src="logo1.jpeg" alt="logo of bmw">
+                <h2>BMW</h2>
+            </div>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+            <label for="menu-toggle" class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </label>
+        
+            <ul class="nav-links">
+              <li><a href="home.html" target="_blank">Home</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="contact_us.html" target="_blank">Contact</a></li>
+            </ul>
+          </nav>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+
+    </header>
+
+    <main>
+      <section>
+        <h2 class="text">Products</h2>
+        <ul>
+          <li>
+              <h3 class="text">BMW 3 Series</h3>
+              <a href="https://www.bmw.com" style="text-decoration: none;" target="_blank">
+                <img src="bmw_3.jpeg" alt="bmw 3 image" class="bmwimg">
+                <p class="text">Starting price: $55,000</p>
+                <button class="learn_more" class="text">Learn More</button>
+              </a>
+          </li>
+          <li>
+             <h3 class="text"> BMW 5 Series</h3>
+             <a href="https://www.bmw.com" style="text-decoration: none;" target="_blank">
+              <img src="bmw_5.jpeg" alt="bmw 5 image" class="bmwimg">             
+              <p class="text">Starting price: $65,000</p>
+              <button class="learn_more" class="text">Learn More</button>
+             </a>
+          </li>
+          <li>
+              <h3 class="text">BMW X5 Series</h3>
+              <a href="https://www.bmw.com" style="text-decoration: none;" target="_blank">
+                <img src="bmw_X5.jpeg" alt="bmw x5 image" class="bmwimg">               
+                <p class="text">Starting price: $75,000</p>
+                <button class="learn_more" class="text">Learn More</button>
+              </a>
+          </li>
+          <li>
+              <h3 class="text">BMW i8 Series</h3>
+              <a href="https://www.bmw.com" style="text-decoration: none;" target="_blank">
+                <img src="BMW_I8.jpeg" alt="bmw i8 image" class="bmwimg">
+                <p class="text">Starting price: $90,000</p>
+                <button class="learn_more" class="text">Learn More</button>
+              </a>
+          </li>
+      </ul>
+      </section>
+
+      <a href="https://www.bmw.com" target="_blank" style="text-decoration: none;" class="more" class="text"> More </a>
+        
+    </main>
+
+
+
+    <footer>
+        <p>&copy; 2025 BMW AG. All rights reserved.</p>
+    </footer>
+    
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggleButton = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+      
+        if (currentTheme === 'dark') {
+          document.body.classList.add('dark-mode');
+          toggleButton.textContent = '☀️';
+        }
+      
+        toggleButton.addEventListener('click', () => {
+          document.body.classList.toggle('dark-mode');
+          if (document.body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+            toggleButton.textContent = '☀️';
+          } else {
+            localStorage.setItem('theme', 'light');
+            toggleButton.textContent = '🌙';
+          }
+        });
+      });
+      </script>
+      
+      
+    
+</body>
+</html>
